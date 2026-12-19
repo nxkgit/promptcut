@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net https://esm.sh; style-src 'self'; connect-src 'self' blob: https://api.anthropic.com https://cdn.jsdelivr.net https://esm.sh; img-src 'self' blob: data:; media-src blob:; worker-src blob:; object-src 'none'; base-uri 'none'">
+  <title>PromptCut — describe the edit</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✂️</text></svg>">
+</head>
+<body>
+  <header>
+    <h1>PromptCut</h1>
+    <p>Describe the edit. Your video stays on your computer.</p>
+  </header>
+
+  <main>
+    <section class="stage">
+      <div class="screen">
+        <canvas id="preview" width="1280" height="720"></canvas>
+        <div id="empty">
+          <p><strong>Drop videos, images or music here</strong></p>
+          <label class="button primary">Choose files<input id="file" type="file" multiple accept="video/*,audio/*,image/*"></label>
+          <button id="sample" type="button">Try a sample clip</button>
+        </div>
+      </div>
+      <div class="transport">
+        <button id="play" type="button" disabled>Play</button>
+        <input id="scrub" type="range" min="0" max="1000" value="0" step="1" disabled aria-label="Position">
+        <span id="time">0:00.0 / 0:00.0</span>
+      </div>
+      <div class="timeline"><div id="clips"></div><div id="playhead"></div></div>
+      <div class="output">
+        <button id="export" type="button" class="primary" disabled>Export video</button>
+        <a id="download" class="button" hidden></a>
+        <span id="progress" role="status"></span>
+        <span id="size"></span>
+      </div>
+      <ul id="files"></ul>
+    </section>
+
+    <aside>
+      <div id="log" aria-live="polite">
+        <div class="msg agent">Add your footage, then tell me the edit. For example: “Cut the silences, make it vertical 9:16, zoom in slowly on the first five seconds, put a bold title ‘DAY ONE’ at the top, and fade out at the end.”</div>
+      </div>
+      <textarea id="prompt" rows="5" placeholder="Describe the edit as accurately as you can… (Ctrl+Enter to run)"></textarea>
+      <div class="row">
+        <button id="send" type="button" class="primary">Make the edit</button>
+        <button id="undo" type="button" disabled>Undo</button>
+        <button id="copy" type="button" title="No API key needed">Copy prompt for Claude</button>
+      </div>
+
+      <details id="settings">
+        <summary>Settings</summary>
+        <label>Anthropic API key
+          <input id="key" type="password" autocomplete="off" spellcheck="false" placeholder="sk-ant-…">
+        </label>
+        <label class="check"><input id="remember" type="checkbox"> Remember the key in this browser</label>
+        <label>Model <select id="model"></select></label>
+        <label class="check"><input id="frames" type="checkbox" checked> Let the agent see still frames from my footage</label>
+        <p class="fine">Your request, file names, silence timings and (if ticked) still frames go to Anthropic using your key, and you pay for that usage. A remembered key is stored unencrypted and is readable by other pages on this site’s domain, so leave it off on shared computers.</p>
+      </details>
+
+      <details id="advanced">
+        <summary>Edit recipe</summary>
+        <textarea id="recipe" rows="14" spellcheck="false" aria-label="Edit recipe"></textarea>
+        <button id="apply" type="button">Apply</button>
+      </details>
+    </aside>
+  </main>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
